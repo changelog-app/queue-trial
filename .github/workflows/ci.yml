@@ -1,0 +1,14 @@
+name: CI
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+permissions: {}
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - run: echo "ci ok for $GITHUB_EVENT_NAME at $GITHUB_SHA"
